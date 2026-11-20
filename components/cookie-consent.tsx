@@ -29,8 +29,9 @@ export function CookieConsent({ copy }: { copy: typeof globalCopy.cookie }) {
   const pending = useSyncExternalStore(subscribe, needsAnswer, () => false);
   const [closed, setClosed] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
-  const [analytics, setAnalytics] = useState(false);
-  const [marketing, setMarketing] = useState(false);
+  // Both start on, matching what is already running; the visitor switches off what they don't want.
+  const [analytics, setAnalytics] = useState(true);
+  const [marketing, setMarketing] = useState(true);
 
   if (!pending || closed) return null;
 
@@ -39,7 +40,7 @@ export function CookieConsent({ copy }: { copy: typeof globalCopy.cookie }) {
     setClosed(true);
   };
 
-  // Closing is not consent: nothing is recorded, so the notice returns on the next visit.
+  // Closing keeps the defaults (on) without saving an answer, so the notice returns on the next visit.
   const dismiss = () => {
     remember(() => sessionStorage.setItem(DISMISSED_KEY, "1"));
     setClosed(true);

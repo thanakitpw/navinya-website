@@ -5,13 +5,14 @@ import { useEffect } from "react";
 import { CONSENT_KEY, GTM_IDS, track } from "@/lib/tracking";
 
 // Consent defaults must reach the dataLayer before any gtm.js, so both happen in one script, in order.
-// Everything starts denied until the visitor says otherwise (PDPA); a saved answer is applied up front.
+// Tracking is on until the visitor turns it off in the cookie notice (client's choice, 2026-11-20:
+// starting denied lost almost every Ads conversion); a saved answer is applied up front.
 const bootstrap = `
 window.dataLayer=window.dataLayer||[];
 window.gtag=function(){dataLayer.push(arguments);};
 var c=null;try{c=JSON.parse(localStorage.getItem(${JSON.stringify(CONSENT_KEY)}));}catch(e){}
 if(!c||typeof c.marketing!=="boolean")c={};
-var g=function(on){return on===true?"granted":"denied";};
+var g=function(on){return on===false?"denied":"granted";};
 gtag("consent","default",{analytics_storage:g(c.analytics),ad_storage:g(c.marketing),ad_user_data:g(c.marketing),ad_personalization:g(c.marketing)});
 dataLayer.push({"gtm.start":Date.now(),event:"gtm.js"});
 ${JSON.stringify(GTM_IDS)}.forEach(function(id){var s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtm.js?id="+id;document.head.appendChild(s);});
