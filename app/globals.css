@@ -466,6 +466,7 @@ footer h4+.uline{margin:6px 0 16px}
 .prose a{color:var(--sky-d);text-decoration:underline;text-underline-offset:3px}
 .prose ol,.prose ul{margin:0 0 16px 22px}
 .prose li{margin-bottom:4px}
+.prose img{display:block;width:100%;height:auto;border-radius:4px;margin:8px 0 20px}
 .prose table{width:100%;border-collapse:collapse;margin:6px 0 20px;font-size:14.5px;line-height:1.55;display:block;overflow-x:auto}
 .prose th,.prose td{border:1px solid #dde5f0;padding:8px 10px;text-align:left;vertical-align:top}
 .prose th{background:var(--ice);color:var(--navy);font-weight:500}
