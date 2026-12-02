@@ -3,7 +3,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PageHead } from "@/components/page-head";
 import { Gallery } from "@/components/works/gallery";
-import { pageMetadata, workSeo } from "@/lib/seo";
+import { absolute, jsonLd, pageMetadata, workSeo } from "@/lib/seo";
+import { getServiceContent } from "@/lib/service-content";
 import { getSiteData } from "@/lib/site-data";
 import { getCategory, getProjects, workCategories } from "@/lib/works";
 
@@ -32,9 +33,34 @@ export default async function WorkCategoryPage({ params }: Props) {
   const site = await getSiteData();
   const category = site.works.find((c) => c.slug === slug);
   if (!category) notFound();
+  const content = await getServiceContent(slug);
+
+  // The service this page sells, tied to the business described site-wide, plus its FAQ.
+  const service = content && {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: workSeo[slug]?.title.split(" | ")[0] ?? category.title,
+    serviceType: category.title,
+    description: workSeo[slug]?.description ?? category.intro,
+    url: absolute(`/works/${slug}`),
+    image: absolute(category.cover),
+    provider: { "@id": absolute("/#business") },
+    areaServed: { "@type": "Country", name: "ประเทศไทย" },
+  };
+  const faq = content?.faqs.length && {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: content.faqs.map((f) => ({
+      "@type": "Question",
+      name: f.question,
+      acceptedAnswer: { "@type": "Answer", text: f.answer },
+    })),
+  };
 
   return (
     <>
+      {service && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(service) }} />}
+      {faq && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(faq) }} />}
       <PageHead
         title={category.heading}
         lead={category.intro}
@@ -60,6 +86,12 @@ export default async function WorkCategoryPage({ params }: Props) {
               <Gallery photos={p.photos} title={p.title} />
             </div>
           ))}
+          {content && (
+            // Service text comes from Markdown files in the repo, which only the developers edit.
+            <article className="ct-card svc-detail">
+              <div className="prose" dangerouslySetInnerHTML={{ __html: content.html }} />
+            </article>
+          )}
         </div>
       </section>
     </>

@@ -559,6 +559,11 @@ footer h4+.uline{margin:6px 0 16px}
 .proj{margin-bottom:34px}
 .proj h2{color:var(--title);font-size:22px;font-weight:700;margin-bottom:12px;padding-left:12px;border-left:4px solid var(--sky);line-height:1.4}
 .proj h2 small{color:var(--muted);font-size:13px;font-weight:300;margin-left:6px}
+/* service text under the work gallery; the card already pads, so the prose adds none */
+.svc-detail{margin-top:10px}
+.svc-detail .prose{padding:0}
+.svc-detail .prose h2:first-child{margin-top:0}
+.svc-detail .prose h3{font-size:18px}
 .gal{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 .gal button{border:0;padding:0;background:#dfe5ee;cursor:zoom-in;overflow:hidden;display:block}
 .gal img{width:100%;aspect-ratio:4/3;object-fit:cover;transition:.35s}
