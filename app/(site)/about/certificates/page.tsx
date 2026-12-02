@@ -4,11 +4,14 @@ import { CmsImage } from "@/components/cms-image";
 import { PageHead } from "@/components/page-head";
 import { getCopy, getImageOverrides } from "@/lib/cms/read";
 import { getSiteData } from "@/lib/site-data";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "ใบรับรอง / ใบอนุญาต | บริษัท นวิญญา 1979 จำกัด",
-  description: "หนังสือรับรองการจดทะเบียนบริษัท นวิญญา 1979 จำกัด",
-};
+  description:
+    "หนังสือรับรองการจดทะเบียนบริษัท นวิญญา 1979 จำกัด (NAVINYA 1979 COMPANY LIMITED) ผู้รับเหมารื้อถอน ก่อสร้าง รีโนเวท ต่อเติม ที่จดทะเบียนถูกต้องตามกฎหมาย",
+  path: "/about/certificates",
+});
 
 export default async function CertificatesPage() {
   const [c, site, images] = await Promise.all([getCopy("certificates"), getSiteData(), getImageOverrides()]);

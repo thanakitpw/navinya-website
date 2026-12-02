@@ -4,11 +4,13 @@ import { CmsImage } from "@/components/cms-image";
 import { PageHead } from "@/components/page-head";
 import { getCopy } from "@/lib/cms/read";
 import { getSiteData } from "@/lib/site-data";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "ทีมงานของเรา | บริษัท นวิญญา 1979 จำกัด",
   description: "ทีมวิศวกรและทีมช่างของ บริษัท นวิญญา 1979 จำกัด ที่ดูแลงานรื้อถอน ก่อสร้าง และงานตกแต่ง",
-};
+  path: "/about/team",
+});
 
 export default async function TeamPage() {
   const [c, { nav }] = await Promise.all([getCopy("team"), getSiteData()]);

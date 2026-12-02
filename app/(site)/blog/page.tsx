@@ -4,11 +4,13 @@ import Link from "next/link";
 import { PageHead } from "@/components/page-head";
 import { formatDate, getPosts } from "@/lib/blog";
 import { getCopy } from "@/lib/cms/read";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "บทความ | บริษัท นวิญญา 1979 จำกัด",
   description: "บทความเรื่องงานรื้อถอน ขออนุญาตรื้อถอน ถมดิน รีโนเวท และประตูม้วน จากงานจริงของ บริษัท นวิญญา 1979 จำกัด",
-};
+  path: "/blog",
+});
 
 export default async function BlogPage() {
   const [posts, c] = await Promise.all([getPosts(), getCopy("blog")]);

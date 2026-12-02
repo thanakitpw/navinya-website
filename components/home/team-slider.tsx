@@ -11,7 +11,7 @@ export async function TeamSlider() {
         arrows
         slides={team.map((s) => (
           <Fragment key={s.image}>
-            <CmsImage src={s.image} alt="" width={1400} height={933} sizes="(max-width: 640px) 88vw, 64vw" />
+            <CmsImage src={s.image} alt={`${s.title} ${s.accent}`} width={1400} height={933} sizes="(max-width: 640px) 88vw, 64vw" />
             <div className="ov">
               <b>
                 {s.title}

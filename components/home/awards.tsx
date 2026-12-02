@@ -10,7 +10,7 @@ export async function Awards() {
         <h3>{c.title}</h3>
         <div className="row">
           <div className="aw">
-            <CmsImage src={"/images/builtin/handover.webp"} alt="" width={600} height={450} sizes="(max-width: 640px) 70vw, 360px" />
+            <CmsImage src={"/images/builtin/handover.webp"} alt={c.handover} width={600} height={450} sizes="(max-width: 640px) 70vw, 360px" />
             <b>{c.handover}</b>
           </div>
           <Link href="/about/certificates" className="aw">

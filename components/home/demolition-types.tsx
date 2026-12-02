@@ -31,7 +31,7 @@ export async function DemolitionTypes() {
         <div className="type-grid">
           {c.types.map((t) => (
             <Link href={t.href} className="tp" key={t.href + t.image}>
-              <CmsImage src={t.image} alt="" width={400} height={300} sizes="(max-width: 900px) 50vw, 340px" />
+              <CmsImage src={t.image} alt={t.label} width={400} height={300} sizes="(max-width: 900px) 50vw, 340px" />
               <span>{t.label}</span>
             </Link>
           ))}

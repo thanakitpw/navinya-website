@@ -5,11 +5,13 @@ import { PageHead } from "@/components/page-head";
 import { getCopy } from "@/lib/cms/read";
 import { getSiteData } from "@/lib/site-data";
 import { countPhotos } from "@/lib/works";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "ผลงานของเรา | บริษัท นวิญญา 1979 จำกัด",
   description: "รวมผลงานจริงของ บริษัท นวิญญา 1979 จำกัด งานรื้อถอน ก่อสร้าง รีโนเวท ต่อเติม บิ้วอิน ผ้าม่าน และประตูม้วน",
-};
+  path: "/works",
+});
 
 export default async function WorksPage() {
   const [counts, c, site] = await Promise.all([countPhotos(), getCopy("works"), getSiteData()]);

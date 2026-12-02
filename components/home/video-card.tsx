@@ -22,7 +22,7 @@ function VideoItem({ v }: { v: Video }) {
     <button type="button" className={cls} onClick={() => setPlaying(true)} aria-label={`เล่นวิดีโอ ${v.caption}`}>
       <CmsImage
         src={v.poster}
-        alt=""
+        alt={v.caption}
         width={v.vertical ? 540 : 960}
         height={v.vertical ? 960 : 540}
         sizes={v.vertical ? "(max-width: 640px) 50vw, 260px" : "(max-width: 640px) 100vw, 360px"}

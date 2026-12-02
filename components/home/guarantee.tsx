@@ -23,7 +23,7 @@ export async function Guarantee() {
         <div className="g-grid">
           {c.cards.map((card) => (
             <div className="g-card" key={card.href}>
-              <CmsImage src={card.image} alt="" width={600} height={375} sizes="(max-width: 640px) 100vw, 340px" />
+              <CmsImage src={card.image} alt={card.title} width={600} height={375} sizes="(max-width: 640px) 100vw, 340px" />
               <div className="b">
                 <h3>{card.title}</h3>
                 <p>{card.text}</p>

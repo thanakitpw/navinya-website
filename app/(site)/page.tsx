@@ -15,6 +15,15 @@ import { TeamSlider } from "@/components/home/team-slider";
 import { TrustVideos } from "@/components/home/trust-videos";
 import { VideoGroups } from "@/components/home/video-groups";
 import { WhyUs } from "@/components/home/why-us";
+import { pageMetadata } from "@/lib/seo";
+import { site } from "@/lib/site";
+
+// The home page leads with the services people search for; the company name is already in every result.
+export const metadata = pageMetadata({
+  title: "รับเหมาก่อสร้าง รื้อถอนทุบตึก รีโนเวท ต่อเติม บิ้วอิน | นวิญญา 1979",
+  description: site.description,
+  path: "/",
+});
 
 export default function HomePage() {
   return (

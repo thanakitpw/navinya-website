@@ -14,6 +14,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: site.title,
   description: site.description,
+  openGraph: { type: "website", siteName: site.company, locale: "th_TH", images: ["/images/demolition/ploenchit-excavators.webp"] },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

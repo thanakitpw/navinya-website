@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { PageHead } from "@/components/page-head";
 import { formatDate, getPost, getPosts } from "@/lib/blog";
 import { getCopy } from "@/lib/cms/read";
+import { absolute, jsonLd, pageMetadata } from "@/lib/seo";
 import { site as defaults } from "@/lib/site";
 import { getSiteData } from "@/lib/site-data";
 
@@ -19,12 +20,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const found = await getPost((await params).slug);
   if (!found) return {};
   const { post } = found;
-  return {
+  return pageMetadata({
     title: post.title,
     description: post.description,
-    alternates: { canonical: `/blog/${post.slug}` },
-    openGraph: { type: "article", title: post.title, description: post.description, images: [post.cover] },
-  };
+    path: `/blog/${post.slug}`,
+    image: post.cover,
+    type: "article",
+  });
 }
 
 export default async function BlogPostPage({ params }: Props) {
@@ -34,33 +36,23 @@ export default async function BlogPostPage({ params }: Props) {
   const [c, site] = await Promise.all([getCopy("blog"), getSiteData()]);
   const related = (await getPosts()).filter((p) => p.slug !== post.slug).slice(0, 3);
 
-  const jsonLd = {
+  // The breadcrumb comes from PageHead, like every other page.
+  const article = {
     "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Article",
-        headline: post.title,
-        description: post.description,
-        image: new URL(post.cover, defaults.url).href,
-        datePublished: post.date,
-        dateModified: post.date,
-        author: { "@type": "Organization", name: defaults.company, url: defaults.url },
-        publisher: { "@type": "Organization", name: defaults.company, logo: new URL("/logo.webp", defaults.url).href },
-      },
-      {
-        "@type": "BreadcrumbList",
-        itemListElement: [
-          { "@type": "ListItem", position: 1, name: "หน้าแรก", item: defaults.url },
-          { "@type": "ListItem", position: 2, name: "บทความ", item: new URL("/blog", defaults.url).href },
-          { "@type": "ListItem", position: 3, name: post.title },
-        ],
-      },
-    ],
+    "@type": "Article",
+    headline: post.title,
+    description: post.description,
+    image: absolute(post.cover),
+    datePublished: post.date,
+    dateModified: post.date,
+    mainEntityOfPage: absolute(`/blog/${post.slug}`),
+    author: { "@type": "Organization", name: defaults.company, url: defaults.url },
+    publisher: { "@type": "Organization", name: defaults.company, logo: absolute("/logo.webp") },
   };
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(article) }} />
       <PageHead
         title={post.title}
         lead={`${post.category} · ${formatDate(post.date)} · อ่าน ${post.readTime}`}

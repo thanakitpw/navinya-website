@@ -6,11 +6,13 @@ import { PageHead } from "@/components/page-head";
 import { getCopy } from "@/lib/cms/read";
 import { site as defaults } from "@/lib/site";
 import { getSiteData } from "@/lib/site-data";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "ประวัติบริษัท | บริษัท นวิญญา 1979 จำกัด",
   description: `${defaults.company} (${defaults.companyEn}) ผู้รับเหมารื้อถอน ก่อสร้าง รีโนเวท ต่อเติม บิ้วอิน ผ้าม่าน และประตูม้วน`,
-};
+  path: "/about",
+});
 
 export default async function AboutPage() {
   const [c, site] = await Promise.all([getCopy("about"), getSiteData()]);

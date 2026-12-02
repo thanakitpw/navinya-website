@@ -6,7 +6,7 @@ function Card({ title, sub, image, children }: { title: string; sub?: string; im
   return (
     <div className="pk">
       <div className="art">
-        <CmsImage src={image} alt="" width={500} height={333} sizes="(max-width: 640px) 100vw, 270px" />
+        <CmsImage src={image} alt={sub ? `${title} ${sub}` : title} width={500} height={333} sizes="(max-width: 640px) 100vw, 270px" />
         <b>
           {title}
           {sub && <small>{sub}</small>}

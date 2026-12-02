@@ -5,11 +5,13 @@ import { QuoteForm } from "@/components/quote-form";
 import { getCopy } from "@/lib/cms/read";
 import { site as defaults } from "@/lib/site";
 import { getSiteData } from "@/lib/site-data";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "ติดต่อเรา | บริษัท นวิญญา 1979 จำกัด",
-  description: `ติดต่อ ${defaults.company} โทร ${defaults.phones.map((p) => p.label).join(", ")} LINE ID: ${defaults.line}`,
-};
+  description: `ติดต่อ ${defaults.company} โทร ${defaults.phones.map((p) => p.label).join(", ")} LINE ID: ${defaults.line} หรือกรอกฟอร์มขอใบเสนอราคา สำนักงานอยู่ที่บางพลี สมุทรปราการ`,
+  path: "/contact",
+});
 
 export default async function ContactPage() {
   const [c, site] = await Promise.all([getCopy("contact"), getSiteData()]);

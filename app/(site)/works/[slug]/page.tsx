@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PageHead } from "@/components/page-head";
 import { Gallery } from "@/components/works/gallery";
+import { pageMetadata, workSeo } from "@/lib/seo";
 import { getSiteData } from "@/lib/site-data";
 import { getCategory, getProjects, workCategories } from "@/lib/works";
 
@@ -16,7 +17,14 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const category = getCategory((await params).slug);
-  return category ? { title: `${category.heading} | บริษัท นวิญญา 1979 จำกัด`, description: category.intro } : {};
+  if (!category) return {};
+  const seo = workSeo[category.slug];
+  return pageMetadata({
+    title: seo?.title ?? `${category.heading} | บริษัท นวิญญา 1979 จำกัด`,
+    description: seo?.description ?? category.intro,
+    path: `/works/${category.slug}`,
+    image: category.cover,
+  });
 }
 
 export default async function WorkCategoryPage({ params }: Props) {

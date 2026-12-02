@@ -18,7 +18,7 @@ export async function Promos() {
                 key={p.image}
                 {...(href.startsWith("http") && { target: "_blank", rel: "noopener noreferrer" })}
               >
-                <CmsImage src={p.image} alt="" width={800} height={600} sizes="(max-width: 640px) 100vw, 400px" />
+                <CmsImage src={p.image} alt={`${p.title1} ${p.title2}`} width={800} height={600} sizes="(max-width: 640px) 100vw, 400px" />
                 <span className="ph">
                   <Icon name="phone" />
                   {site.phone}

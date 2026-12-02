@@ -34,7 +34,7 @@ export async function Services() {
             <div className="svc-last">
               <CmsImage
                 src={"/images/demolition/nonthaburi-aerial.webp"}
-                alt=""
+                alt="งานรื้อถอนอาคาร นนทบุรี มุมสูง"
                 width={1000}
                 height={667}
                 sizes="(max-width: 640px) 100vw, 720px"
