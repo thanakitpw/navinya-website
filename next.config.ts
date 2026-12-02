@@ -2,6 +2,11 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   images: {
+    // Vercel's image optimizer has a monthly quota on this plan. Once it runs out, every size it hasn't
+    // cached yet answers 402 and the picture shows as broken (this happened to the logo on 2026-12-02).
+    // The photos are already compressed on upload (about 120 KB each, none over 450 KB), so serve the
+    // files as they are.
+    unoptimized: true,
     localPatterns: [{ pathname: "/**", search: "" }],
     remotePatterns: [
       new URL("https://iafnsgqojtyauzhohwje.supabase.co/storage/v1/object/public/works/**"),
