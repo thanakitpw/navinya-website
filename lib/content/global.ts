@@ -19,6 +19,7 @@ export const globalCopy = {
     certificates: "ใบรับรอง / ใบอนุญาต",
     services: "บริการของเรา",
     works: "ผลงาน",
+    blog: "บทความ",
     contact: "ติดต่อเรา",
     quote: "ขอใบเสนอราคา",
   },

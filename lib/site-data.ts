@@ -32,6 +32,7 @@ export const getSiteData = cache(async () => {
       href: "/works",
       children: g.works.map((w) => ({ label: w.title, href: `/works/${w.slug}` })),
     },
+    { label: g.nav.blog, href: "/blog" },
     { label: g.nav.contact, href: "/contact" },
   ];
 
