@@ -4,6 +4,7 @@ import { useEffect, useRef, type ReactNode } from "react";
 import { Icon } from "./icons";
 
 // Two clones on each end so the peeking sides are never empty while looping.
+// globals.css places the track at this same offset before the script runs; change both together.
 const OFF = 2;
 const INTERVAL = 5000;
 
@@ -92,7 +93,8 @@ export function Carousel({ slides, dots = false, arrows = false }: Props) {
       <div className="car-track" ref={trackRef}>
         {clones([n - 2, n - 1], "head")}
         {slides.map((slide, k) => (
-          <div className="car-slide" key={k}>
+          // The first slide starts active so it is fully visible before the script runs.
+          <div className={k === 0 ? "car-slide on" : "car-slide"} key={k}>
             {slide}
           </div>
         ))}

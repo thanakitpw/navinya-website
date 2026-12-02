@@ -57,9 +57,11 @@ nav.main .drop a:hover{background:var(--ice);color:var(--navy)}
 .banner .car-slide{box-shadow:0 8px 24px rgba(11,28,77,.18)}
 .banner .car-dots button{background:rgba(27,60,140,.35)}
 .banner .car-dots button.on{background:var(--navy)}
-.car{position:relative}
-.car-track{display:flex;gap:16px;transition:transform .7s cubic-bezier(.4,0,.2,1);will-change:transform}
-.car-slide{flex:0 0 var(--sw,64vw);max-width:940px;aspect-ratio:16/7;border-radius:4px;overflow:hidden;position:relative;opacity:.55;transition:opacity .5s}
+/* --sw/--smax/--gap size the slides; the track starts where the carousel script will place it
+   (slide 2 of the track, after the two leading clones), so the first real slide shows before scripts run. */
+.car{position:relative;--sw:64vw;--smax:940px;--gap:16px}
+.car-track{display:flex;gap:var(--gap);transform:translateX(calc(50% - min(var(--sw),var(--smax)) / 2 - 2 * (min(var(--sw),var(--smax)) + var(--gap))));transition:transform .7s cubic-bezier(.4,0,.2,1);will-change:transform}
+.car-slide{flex:0 0 var(--sw);max-width:var(--smax);aspect-ratio:16/7;border-radius:4px;overflow:hidden;position:relative;opacity:.55;transition:opacity .5s}
 .car-slide.on{opacity:1}
 .car-track.jump .car-slide{transition:none}
 .banner .car-slide{aspect-ratio:940/415}
@@ -227,7 +229,8 @@ button.vid::after{content:"";position:absolute;left:50%;top:50%;width:44px;heigh
 
 /* ---------- Team slider ---------- */
 .team{padding:30px 0 60px;overflow:hidden}
-.team .car-slide{aspect-ratio:16/7;max-width:1100px;opacity:1}
+.team .car{--smax:1100px}
+.team .car-slide{aspect-ratio:16/7;opacity:1}
 .team .car-slide img{width:100%;height:100%;object-fit:cover}
 .team .car-slide .ov{position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,41,107,.0) 40%,rgba(18,41,107,.75));display:flex;align-items:flex-end;padding:3% 4%;color:#fff}
 .team .car-slide .ov b{font-size:clamp(18px,2.6vw,34px);font-weight:700;line-height:1.2}
@@ -296,6 +299,7 @@ footer h4+.uline{margin:6px 0 16px}
 .soc-fb{background:#1877F2}
 .copy{background:#09122a;text-align:center;padding:14px 10px;font-size:12.5px;color:#8f9bb3}
 .copy a{color:var(--sky-l)}
+.cc-footer-link{border:0;padding:0;background:none;font:inherit;color:var(--sky-l);cursor:pointer;text-decoration:underline;text-underline-offset:2px}
 
 /* ---------- Bottom contact bar (like ref) ---------- */
 .bbar{position:fixed;left:0;right:0;bottom:0;z-index:60;background:#000;display:flex;justify-content:center;gap:12px;padding:10px 12px}
@@ -337,7 +341,7 @@ footer h4+.uline{margin:6px 0 16px}
 }
 @media (max-width:640px){
   .container{padding:0 16px}
-  .car-slide{--sw:88vw}
+  .car{--sw:88vw}
   .svc-box{padding:40px 14px 0}
   .svc-grid,.g-grid,.pk-grid,.vids,.vids.c2,.award .row{grid-template-columns:1fr}
   .vids.c4{grid-template-columns:repeat(2,1fr);gap:12px}

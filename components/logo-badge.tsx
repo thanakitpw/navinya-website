@@ -9,6 +9,8 @@ export function LogoBadge({ className, priority = false }: { className?: string;
         alt={site.company}
         width={240}
         height={240}
+        // Shown at 62px in the header and 120px in the footer (.ft-logo); without sizes the browser takes the 640px file.
+        sizes={className?.includes("ft-logo") ? "120px" : "64px"}
         preload={priority}
       />
     </div>

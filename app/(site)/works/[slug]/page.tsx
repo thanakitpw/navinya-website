@@ -75,7 +75,7 @@ export default async function WorkCategoryPage({ params }: Props) {
               </Link>
             ))}
           </div>
-          {(await getProjects(slug)).map((p) => (
+          {(await getProjects(slug)).map((p, i) => (
             <div className="proj" key={p.title} data-work-project={p.title}>
               <h2>
                 {p.title}{" "}
@@ -83,7 +83,7 @@ export default async function WorkCategoryPage({ params }: Props) {
                   {p.photos.length} {site.workLabels.photoUnit}
                 </small>
               </h2>
-              <Gallery photos={p.photos} title={p.title} />
+              <Gallery photos={p.photos} title={p.title} eager={i === 0 ? 4 : 0} />
             </div>
           ))}
           {content && (

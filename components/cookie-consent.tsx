@@ -1,11 +1,13 @@
 "use client";
 
-import { useState, useSyncExternalStore } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import type { globalCopy } from "@/lib/content/global";
 import { readConsent, saveConsent } from "@/lib/tracking";
 import { Icon } from "./icons";
 
 const DISMISSED_KEY = "navinya-cookie-dismissed";
+/** Sent by the footer's cookie settings button to bring the notice back with the saved choices. */
+export const OPEN_COOKIE_SETTINGS = "navinya:cookie-settings";
 
 const subscribe = () => () => {};
 
@@ -32,8 +34,23 @@ export function CookieConsent({ copy }: { copy: typeof globalCopy.cookie }) {
   // Both start on, matching what is already running; the visitor switches off what they don't want.
   const [analytics, setAnalytics] = useState(true);
   const [marketing, setMarketing] = useState(true);
+  const [reopened, setReopened] = useState(false);
 
-  if (!pending || closed) return null;
+  // Visitors can change their answer at any time (PDPA), so the footer link reopens the settings.
+  useEffect(() => {
+    const open = () => {
+      const saved = readConsent();
+      setAnalytics(saved?.analytics ?? true);
+      setMarketing(saved?.marketing ?? true);
+      setSettingsOpen(true);
+      setClosed(false);
+      setReopened(true);
+    };
+    window.addEventListener(OPEN_COOKIE_SETTINGS, open);
+    return () => window.removeEventListener(OPEN_COOKIE_SETTINGS, open);
+  }, []);
+
+  if ((!pending && !reopened) || closed) return null;
 
   const save = (allowAnalytics: boolean, allowMarketing: boolean) => {
     saveConsent({ analytics: allowAnalytics, marketing: allowMarketing });

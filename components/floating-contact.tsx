@@ -19,27 +19,27 @@ export function FloatingContact({ line, lineHref, phones, facebookHref, emailHre
   return (
     <div className={open ? "fab open" : "fab"}>
       <div className="fab-list" id="fab-list" inert={!open}>
-        <a href={lineHref} target="_blank" rel="noopener noreferrer" className="fab-line">
+        <a href={lineHref} target="_blank" rel="noopener noreferrer" className="fab-line" aria-label={`${copy.linePrefix}${line}`}>
           <span>{copy.linePrefix}{line}</span>
           <i>
             <Icon name="chat" />
           </i>
         </a>
         {phones.map((p) => (
-          <a href={p.href} className="fab-phone" key={p.href}>
+          <a href={p.href} className="fab-phone" key={p.href} aria-label={`${copy.phonePrefix}${p.label}`}>
             <span>{copy.phonePrefix}{p.label}</span>
             <i>
               <Icon name="phone" />
             </i>
           </a>
         ))}
-        <a href={facebookHref} target="_blank" rel="noopener noreferrer" className="fab-fb">
+        <a href={facebookHref} target="_blank" rel="noopener noreferrer" className="fab-fb" aria-label={copy.facebook}>
           <span>{copy.facebook}</span>
           <i>
             <Icon name="facebook" />
           </i>
         </a>
-        <a href={emailHref} className="fab-mail">
+        <a href={emailHref} className="fab-mail" aria-label={copy.email}>
           <span>{copy.email}</span>
           <i>
             <Icon name="mail" />

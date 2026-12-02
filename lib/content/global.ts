@@ -37,6 +37,7 @@ export const globalCopy = {
     facebook: "ติดตามผลงานทาง Facebook",
     email: "อีเมล",
     copyright: "บริษัท นวิญญา 1979 จำกัด รับเหมาก่อสร้าง รื้อถอนทุบตึก รีโนเวท ต่อเติม",
+    cookieSettings: "ตั้งค่าคุกกี้",
   },
   bottomBar: {
     line: "แอดไลน์",

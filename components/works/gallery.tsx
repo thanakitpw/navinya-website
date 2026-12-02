@@ -4,7 +4,8 @@ import Image from "next/image";
 import { useCallback, useEffect, useState } from "react";
 import type { WorkPhoto } from "@/lib/works";
 
-export function Gallery({ photos, title }: { photos: WorkPhoto[]; title: string }) {
+/** `eager` photos at the start load right away: the first gallery on a page sits above the fold. */
+export function Gallery({ photos, title, eager = 0 }: { photos: WorkPhoto[]; title: string; eager?: number }) {
   const [open, setOpen] = useState<number | null>(null);
   const close = useCallback(() => setOpen(null), []);
   const step = useCallback(
@@ -34,7 +35,15 @@ export function Gallery({ photos, title }: { photos: WorkPhoto[]; title: string 
       <div className="gal">
         {photos.map((p, k) => (
           <button type="button" key={p.src} onClick={() => setOpen(k)} aria-label={`ดูรูปที่ ${k + 1} ${title}`}>
-            <Image src={p.src} alt={`${title} รูปที่ ${k + 1}`} width={p.w} height={p.h} sizes="(max-width: 640px) 50vw, 260px" />
+            <Image
+              src={p.src}
+              alt={`${title} รูปที่ ${k + 1}`}
+              width={p.w}
+              height={p.h}
+              sizes="(max-width: 640px) 50vw, 260px"
+              loading={k < eager ? "eager" : "lazy"}
+              fetchPriority={k < eager ? "high" : "auto"}
+            />
           </button>
         ))}
       </div>

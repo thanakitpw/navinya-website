@@ -1,5 +1,6 @@
 import { CmsImage } from "@/components/cms-image";
 import Link from "next/link";
+import { CookieSettingsLink } from "@/components/cookie-settings-link";
 import { Fragment } from "react";
 import { getPosts } from "@/lib/blog";
 import { getSiteData } from "@/lib/site-data";
@@ -118,7 +119,7 @@ export async function Footer() {
       </div>
       <div className="copy">
         Copyright {new Date().getFullYear()} © <Link href="/">{c.copyright}</Link> . All
-        Rights Reserved
+        Rights Reserved · <CookieSettingsLink label={c.cookieSettings} />
       </div>
     </footer>
   );
